@@ -1,0 +1,17 @@
+[general]
+name=GroundSurf Studio Connector
+qgisMinimumVersion=3.34
+qgisMaximumVersion=3.99
+description=Discover geographical and geological evidence, model locally and transfer to GroundSurf Studio.
+version=0.9.13
+author=GroundSurf
+email=tzuk.ls@outlook.com
+about=Unified experimental QGIS workspace: discover and prepare geographical and geological evidence, import local well logs and contacts, model and visualise with existing local tools, and transfer supported evidence to standalone GroundSurf Studio. Optional local AI; no account required for deterministic discovery. GPL-3.0-or-later. Published borehole locations are not geological logs.
+hasProcessingProvider=yes
+category=Database
+tags=groundsurf,studio,geothermal,groundwater,wells,geology,geopackage
+homepage=https://github.com/wtzet-eng/groundsurf-studio-connector
+repository=https://github.com/wtzet-eng/groundsurf-studio-connector
+tracker=https://github.com/wtzet-eng/groundsurf-studio-connector/issues
+experimental=True
+deprecated=False

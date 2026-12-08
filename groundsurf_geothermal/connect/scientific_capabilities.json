@@ -1,0 +1,89 @@
+{
+  "protocol": "groundsurf-science/1",
+  "interoperability": [
+    {
+      "id": "gpr.process",
+      "application": "GroundSurf GPR",
+      "version": "1.0.0-beta.1",
+      "purpose": "Process one reviewed MALÅ field line",
+      "inputs": [
+        "MALÅ RD3",
+        "matching RAD"
+      ],
+      "outputs": [
+        "relative-amplitude CSV",
+        "groundsurf-gpr-review-v1"
+      ],
+      "units": "metres along line, two-way time in ms",
+      "limitations": "Trial geometry and time origin. No depth conversion.",
+      "dependencies": [
+        "matching acquisition header",
+        "user-reviewed timing and line frame"
+      ],
+      "fingerprintFile": "offline-applications.sha256.txt",
+      "execution": "user-selected offline HTML",
+      "availability": "requires local file selection",
+      "verification": "offline Chromium on Ubuntu",
+      "approval": "explicit before launch, processing and each scientific import"
+    },
+    {
+      "id": "studio.pick",
+      "application": "GroundSurf Studio",
+      "version": "0.12.0-preview.3.4.1",
+      "purpose": "Interpret a reviewed numerical section",
+      "inputs": [
+        "investigation-bound profile CSV",
+        "reviewed local frame"
+      ],
+      "outputs": [
+        "portable project ZIP with profile bytes and saved manual picks"
+      ],
+      "units": "distance m, two-way time ms",
+      "limitations": "Single straight local line, complete frame and current revision required.",
+      "dependencies": [
+        "gpr.process",
+        "named interpreter"
+      ],
+      "fingerprintFile": "offline-applications.sha256.txt",
+      "execution": "user-selected offline HTML",
+      "availability": "requires local file selection",
+      "verification": "offline Chromium on Ubuntu",
+      "approval": "explicit before launch, processing and each scientific import"
+    },
+    {
+      "id": "seismic.receipt",
+      "application": "GroundSurf Seismic",
+      "version": "2.2.0-candidate.1",
+      "purpose": "Review saved seismic conditioning history",
+      "inputs": [
+        "groundsurf.seismic.survey v1 with conditioning receipt"
+      ],
+      "outputs": [
+        "investigation record with original SEG-Y references and preserved native receipt"
+      ],
+      "units": "samples, microseconds per sample",
+      "limitations": "Survey geometry and velocity require independent review. Connector cannot replay SU.",
+      "dependencies": [
+        "external original SEG-Y hashes",
+        "native processing receipt"
+      ],
+      "execution": "passive local import",
+      "availability": "in Connector",
+      "verification": "Alaska 31-81 FFID 111 example",
+      "approval": "explicit before importing the receipt"
+    }
+  ],
+  "capabilities": [
+    {"id":"qgis.inspect","version":1,"application":"QGIS","purpose":"Inspect local layer kinds and coordinate references","inputs":{},"outputs":"Layer counts by kind and missing CRS count","units":"counts","preconditions":"Open QGIS project","assumptions":"Layer inventory is not evidence completeness","cost":"bounded local read","limitations":"No feature scan or remote requests","validation":"QGIS layer objects","approval":"review plan","changesObjects":false},
+    {"id":"investigation.inspect","version":1,"application":"Connector","purpose":"Inventory selected original scientific evidence","inputs":{},"outputs":"Package counts and unique document states","units":"counts","preconditions":"Working investigation","assumptions":"Document snapshots may share original bytes","cost":"bounded local read","limitations":"No automatic scientific interpretation","validation":"Existing investigation schema and document checksums","approval":"review plan","changesObjects":false},
+    {"id":"document.links","version":1,"application":"Connector","purpose":"Inspect recognised Berlin profile links in selected evidence","inputs":{},"outputs":"Published link counts per evidence package","units":"counts","preconditions":"Borehole location packages","assumptions":"Links do not prove availability or geological content","cost":"bounded local read","limitations":"No general national search or download","validation":"Existing regional URL allowlist","approval":"review plan","changesObjects":false},
+    {"id":"document.review","version":1,"application":"Connector","purpose":"Open existing approved profile acquisition or document review controls","inputs":{"package":"explicit human selection"},"outputs":"Original and reviewed evidence saved only through existing controls","units":"recorded metres only","preconditions":"Select a recognised link package or original document","assumptions":"Manual review and original provenance required","cost":"one reviewed acquisition or bounded local extraction","limitations":"No automatic OCR, vision or geometry","validation":"Existing acquisition and interval validation","approval":"separate acquisition and human review","changesObjects":true},
+    {"id":"studio.grid.audit","version":1,"application":"Studio","purpose":"Restore and verify an existing numerical grid and report cell counts","inputs":{"grid":"human selects current saved grid"},"outputs":"Verified grid dimensions, cell statuses and cell-centre volume estimate","units":"m, m³, counts","preconditions":"Matching saved project, reviewed framework and original observations","assumptions":"Cell-centre discretisation, not exact reservoir volume","cost":"existing grid engine budget","limitations":"Not flow simulation, uncertainty or reserves","validation":"Existing dependency and grid identity hashes","approval":"explicit Studio execution","changesObjects":false}
+  ],
+  "workflows": {
+    "inventory":["qgis.inspect","investigation.inspect"],
+    "profiles":["investigation.inspect","document.links","document.review"],
+    "grid_audit":["qgis.inspect","investigation.inspect","studio.grid.audit"],
+    "unsupported":[]
+  }
+}
