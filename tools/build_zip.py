@@ -5,7 +5,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 folder = root / "groundsurf_geothermal"
-output = root / "GroundSurf-Studio-Connector-0.10.1.zip"
+output = root / "GroundSurf-Studio-Connector-0.11.0.zip"
 allowed_suffixes = {".py", ".html", ".json", ".txt"}
 licences = {"LICENSE", "LICENSE-GPL-2.0-original"}
 members = []

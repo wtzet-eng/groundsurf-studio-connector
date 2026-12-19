@@ -6,7 +6,7 @@ from qgis.PyQt.QtWidgets import (QCheckBox, QDialog, QDialogButtonBox, QFileDial
 from ..core import scientific_manifest as manifest
 from ..core.contracts import read_record
 from . import scientific_exchange as exchange
-from .persistent import Investigation, LIMIT, bounded
+from .persistent import Investigation, LIMIT
 
 
 def review(parent, title, summary):
@@ -40,6 +40,10 @@ def describe(data, records):
                       "Dependency status: " + reports[r["objectId"]]["state"],
                       "Original object: " + r["nativeId"],
                       "SHA-256: " + r["contentSha256"]])
+        if r["format"] in ("groundsurf.specialist.review.v1", "groundsurf.terminal.job.v1",
+                           "groundsurf.qgis.evidence-table.v1","groundsurf.exchange.v2"):
+            import json
+            lines.append(json.dumps(r["metadata"], ensure_ascii=False, indent=2))
         for link in reports[r["objectId"]]["links"]:
             lines.append("  " + link["role"] + ": " + link["state"] +
                          (" / " + link["upstreamState"] if "upstreamState" in link else "") +
@@ -78,7 +82,8 @@ def receive(panel, path=None):
             "GroundSurf scientific files (*.gsinvestigation *.gstransfer *.gsresult *.gsthermal *.gsseasonal *.zip *.json)")
     if not path:
         return False
-    raw = bounded(path)
+    from ..core.exchange.safe import read
+    raw = read(path,LIMIT)
     obj = None if raw.startswith(b"PK\x03\x04") else read_record(raw, limit=LIMIT)
     original = panel.data.encode()
     other = False
@@ -104,7 +109,7 @@ def receive(panel, path=None):
         note = "Link the original export to the active investigation.\n\n"
     if not review(panel.c.dock, "Review scientific exchange", note + describe(staged, records)):
         return False
-    if panel.data.encode() != original or bounded(path) != raw:
+    if panel.data.encode() != original or read(path,LIMIT) != raw:
         raise ValueError("Investigation or source file changed during review. Review again.")
     if other:
         panel.switch(staged, Path(path))
@@ -138,6 +143,11 @@ def inspect_objects(panel):
     layout.addWidget(detail)
     export = QPushButton("Export selected original…")
     layout.addWidget(export)
+    native = QPushButton("Save native specialist report…")
+    layout.addWidget(native)
+    from .workspace_ui import export_report
+    native.clicked.connect(lambda: panel.run(lambda: export_report(
+        dialog,panel,snapshot,rows[listing.currentRow()])))
     mapped = QPushButton("Review selected Studio result in QGIS…")
     layout.addWidget(mapped)
     thermal = QPushButton("Prepare selected grid for Thermal D1…")
@@ -148,7 +158,10 @@ def inspect_objects(panel):
     def update():
         index = listing.currentRow()
         entry = rows[index] if 0 <= index < len(rows) else None
-        export.setEnabled(entry is not None and states[entry["objectId"]] != "Archived")
+        native.setVisible(entry is not None and entry["format"] == "groundsurf.specialist.review.v1")
+        native.setEnabled(entry is not None and states[entry["objectId"]] == "Current")
+        export.setEnabled(entry is not None and states[entry["objectId"]] != "Archived" and
+                          (entry["format"] != "groundsurf.exchange.v2" or states[entry["objectId"]] == "Current"))
         mapped.setEnabled(entry is not None and states[entry["objectId"]] == "Current" and entry["format"] == "groundsurf-scientific-return/1")
         thermal.setEnabled(entry is not None and states[entry["objectId"]] != "Archived" and entry["format"] == "groundsurf.reservoir-evidence.v1")
         shallow.setEnabled(thermal.isEnabled())
@@ -176,8 +189,14 @@ def inspect_objects(panel):
             if not destination.suffix:
                 destination = destination.with_suffix(suffix)
             # QFileDialog handles explicit replacement confirmation; bytes are original passive data.
-            from .exchange_io import atomic_write
-            atomic_write(destination, raw)
+            if entry["format"] in ("groundsurf.qgis.evidence-table.v1","groundsurf.exchange.v2","groundsurf.specialist.review.v1",
+                                   "groundsurf.terminal.job.v1","groundsurf.qgis.review-scope.v1"):
+                from ..core.exchange.safe import write, require
+                require(destination.suffix.lower()==suffix, "Use a new filename with the original extension.")
+                write(destination,raw)
+            else:
+                from .exchange_io import atomic_write
+                atomic_write(destination, raw)
             panel.c.assistant_dock.say("Original scientific export saved: " + str(destination))
 
     def map_result():

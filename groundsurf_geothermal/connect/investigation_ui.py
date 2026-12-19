@@ -51,6 +51,8 @@ class InvestigationPanel:
             ("Open investigation…", self.open),
             ("Choose trusted browser Studio…", self.choose_receiver),
             ("Scientific objects…", self.science_objects),
+            ("Retain an evidence table…", self.attach_table),
+            ("Continue in a specialist application…", self.request_specialist),
             ("Check groundwater protection — Brandenburg point…", self.thermal_location),
             ("Receive scientific file…", self.receive_science),
             ("Inspect evidence", self.inspect),
@@ -323,6 +325,14 @@ class InvestigationPanel:
             raise ValueError("Select a borehole location evidence package.")
         data = json.loads(base64.b64decode(member["bytes"], validate=True))
         return self.c.assistant_dock.view_profile(data=data)
+
+    def request_specialist(self):
+        from .workspace_ui import request
+        return request(self)
+
+    def attach_table(self):
+        from .workspace_ui import attach_table
+        return attach_table(self)
 
     def science_objects(self):
         from .scientific_exchange_ui import inspect_objects

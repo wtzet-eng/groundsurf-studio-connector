@@ -13,6 +13,7 @@ from . import scientific_return
 
 IMPORT_LIMIT = 16 * 1024**2
 SUFFIXES = {
+    "groundsurf.qgis.evidence-table.v1": ".csv",
     "groundsurf-scientific-return/1": ".gsresult",
     "groundsurf.thermal.ensemble.v1": ".gsthermal",
     "groundsurf.studio.grid-archive.v1": ".zip",
@@ -58,6 +59,9 @@ def sync_evidence(data):
             if r["objectId"] not in state["archived"]:
                 state["archived"].append(r["objectId"])
     data.science = manifest.validate(state, data.id)
+    if any(r["format"] == "groundsurf.qgis.review-scope.v1" for r in state["records"]):
+        from .workspace import refresh_area
+        refresh_area(data)
 
 
 def _studio(data, raw):
@@ -216,6 +220,10 @@ def entries(data, raw):
     obj = read_record(raw, limit=IMPORT_LIMIT)
     if not isinstance(obj, dict):
         raise ValueError("Expected a scientific JSON object.")
+    if (obj.get("protocol") == "groundsurf.specialist.review.v1" or
+            obj.get("schema") == "groundsurf.terminal.job.v1"):
+        from .workspace import receive
+        return [receive(data, raw)]
     if obj.get("schema") == "groundsurf.thermal.field-return.v1":
         from .thermal_fields import receive
         return receive(data, raw, obj)

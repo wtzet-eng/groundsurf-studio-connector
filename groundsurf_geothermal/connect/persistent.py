@@ -374,6 +374,7 @@ class Investigation:
         if self.guided is not None:
             self.guided = validate_guide(self.guided)
         sync_evidence(self)
+        self.check_specialists()
         from .intention_progress import validate as validate_intention
         validate_intention(self.intention, self.id)
         items = [r for r in self.items if r["selected"] or not selected]
@@ -464,7 +465,15 @@ class Investigation:
             obj.items.append(
                 dict(r, name=title(r["name"]), summary=summary, area=area, transfer=content)
             )
+        obj.check_specialists()
         return obj
+
+    def check_specialists(self):
+        if any(r["format"] in ("groundsurf.qgis.evidence-table.v1","groundsurf.exchange.v2", "groundsurf.specialist.review.v1",
+                               "groundsurf.terminal.job.v1", "groundsurf.qgis.review-scope.v1")
+               for r in self.science["records"]):
+            from .workspace import validate
+            validate(self)
 
     def save(self, path):
         path = Path(path)
