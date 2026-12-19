@@ -247,7 +247,7 @@ def local_plan(kind, port, model, content, research=False):
         info = request(base + "/api/show", {"model": model})
         if info.get("remote_model") or info.get("remote_host") or not info.get("model_info"):
             raise ProviderError("Local weights could not be confirmed.")
-        if research not in ("adaptive", "science") and "tools" not in info.get("capabilities", []):
+        if research not in ("adaptive", "science", "topics") and "tools" not in info.get("capabilities", []):
             raise ProviderError("Select a local model that supports tool calling.")
         body.update(keep_alive=0, options={"num_ctx": 4096, "num_predict": 1024, "temperature": 0})
         if research == "adaptive":
@@ -307,7 +307,12 @@ def local_plan(kind, port, model, content, research=False):
             messages[0]["content"] = instructions.replace(
                 "exactly one propose_science tool call", "one JSON object with the workflow field"
             )
-        if research in ("adaptive", "science") and "thinking" in info.get("capabilities", []):
+        if research == "topics":
+            body.pop("tools")
+            body["format"] = function["parameters"]
+            body["options"].update(num_ctx=2048, num_predict=80)
+            messages[0]["content"] = instructions.replace("one suggest_topics call", "one JSON object")
+        if research in ("adaptive", "science", "topics") and "thinking" in info.get("capabilities", []):
             body["think"] = False
         result = (
             request(base + "/api/chat", body, timeout=150)
@@ -317,6 +322,10 @@ def local_plan(kind, port, model, content, research=False):
         if result.get("done") is not True:
             raise ProviderError("Local inference was interrupted.")
         reply = result["message"]
+        if research == "topics":
+            if result.get("done_reason") == "length" or reply.get("tool_calls"):
+                raise ProviderError("Unexpected or incomplete topic response.")
+            return parse([dict(name=function["name"], arguments=reply["content"])])
         if research == "science":
             return parse([dict(name=function["name"], arguments=json.loads(reply["content"]))])
         if research == "adaptive":
@@ -415,6 +424,9 @@ def review_choice(calls):
 
 
 def planning_contract(mode):
+    if mode == "topics":
+        from .basic_review import contract
+        return contract()
     if mode == "science":
         from . import scientific_intentions
         return scientific_intentions.FUNCTION, scientific_intentions.INSTRUCTIONS, scientific_intentions.parse

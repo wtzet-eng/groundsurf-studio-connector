@@ -301,6 +301,10 @@ class Connect:
         self.request.textChanged.connect(self.update_request_action)
         actions = QHBoxLayout()
         actions.addWidget(self.find_button, 1)
+        self.basic_button = QPushButton("Basic review")
+        self.basic_button.setToolTip("Review the question and evidence locally. No AI or downloads.")
+        self.basic_button.clicked.connect(self.basic_review)
+        actions.addWidget(self.basic_button)
         search_lay.addLayout(actions)
         self.science_button = QPushButton("Scientific calculations…")
         self.science_button.clicked.connect(self.ask_scientific_question)
@@ -584,6 +588,28 @@ class Connect:
     def selected_roles(self):
         return {role for role, check in self.data_checks.items() if check.isChecked()}
 
+    def basic_review(self):
+        from . import basic_review as basic
+        dock = self.assistant_dock
+        self.tabs.setCurrentIndex(0)
+        prompt = self.request.text().strip()
+        case = self.investigation.data
+        dock.topic_context = None
+        try:
+            if basic.guarded(prompt):
+                dock.say("Please restate one positive scientific question. No action was taken.")
+                return
+            plan = basic.review(prompt)
+            dock.say(basic.describe(plan, case))
+            if prompt and (plan["primary"] == "clarify" or plan["secondary"] != "-"):
+                dock.topic_context = (case.id, prompt)
+                dock.say("For a second opinion, choose Ask AI. Only your question would be shared.")
+            elif plan["primary"] != "clarify":
+                dock.topic_context = (case.id, prompt)
+                dock.say("Basic recognised this question locally. Continue when ready.")
+        except (ValueError, OSError) as exc:
+            dock.say(str(exc))
+
     def update_request_action(self):
         from .intention_progress import steps
         from .guided_intelligence import inspection_steps
@@ -617,6 +643,10 @@ class Connect:
             # Do not create a persistent workflow checkpoint for a read-only request.
             self.tabs.setCurrentIndex(0)
             self.assistant_dock.plan()
+            return
+        from .basic_review import guarded
+        if prompt and guarded(prompt):
+            self.assistant_dock.say("Please restate one positive scientific question. No action was taken.")
             return
         manual = self.selected_roles() if not prompt and self.choose_types.isChecked() else set()
         try:
@@ -677,6 +707,7 @@ class Connect:
             self.select_route(1)
             return
         if kind == "clarify":
+            self.basic_review()
             # Never silently interpret an unsupported or negated intention as acquisition.
             self.assistant_dock.say("Choose a supported next step. No data has been requested.")
             choices = ["Find data (choose types)", "Review existing investigation",
@@ -732,6 +763,7 @@ class Connect:
                     self.investigation.studio_button.setEnabled(not busy)
             self.choose_types.setEnabled(not busy)
             self.find_button.setEnabled(not busy)
+            self.basic_button.setEnabled(not busy)
             self.saved_intention.setEnabled(not busy)
             self.receive_button.setEnabled(not busy)
             self.science_button.setEnabled(not busy)

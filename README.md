@@ -1,4 +1,4 @@
-# GroundSurf Studio Connector 0.10.0 for QGIS
+# GroundSurf Studio Connector 0.10.1 for QGIS
 
 Start with a place in QGIS. Ask a question, review the available evidence and carry one investigation into Studio or Thermal. Connector also supports local wells, geological contacts, preliminary modelling and visualisation.
 
@@ -7,12 +7,18 @@ Start with a place in QGIS. Ask a question, review the available evidence and ca
 ## Install or upgrade
 
 1. Back up your QGIS project, GeoPackages and investigations. In QGIS, use **Settings → User Profiles → New Profile** to try the plugin separately. If the older separate GroundSurf Connect plugin is installed, disable it first. Both use the same Processing identifier.
-2. Get the plugin asset **GroundSurf-Studio-Connector-0.10.0.zip** from the [release page](https://github.com/wtzet-eng/groundsurf-studio-connector/releases/tag/v0.10.0). Leave it zipped. The source archives on GitHub are for developers.
-3. Check its SHA-256 against the release checksum. On Windows PowerShell use `Get-FileHash .\\GroundSurf-Studio-Connector-0.10.0.zip -Algorithm SHA256`. On Linux use `sha256sum GroundSurf-Studio-Connector-0.10.0.zip`.
+2. Get the plugin asset **GroundSurf-Studio-Connector-0.10.1.zip** from the [release page](https://github.com/wtzet-eng/groundsurf-studio-connector/releases/tag/v0.10.1). Leave it zipped. The source archives on GitHub are for developers.
+3. Check its SHA-256 against the release checksum. On Windows PowerShell use `Get-FileHash .\\GroundSurf-Studio-Connector-0.10.1.zip -Algorithm SHA256`. On Linux use `sha256sum GroundSurf-Studio-Connector-0.10.1.zip`.
 4. In QGIS choose **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the file and review the prompt. Enable **GroundSurf Studio Connector** under **Installed**.
-5. **Restart QGIS after upgrading.** On QGIS 3.34.4 an already active 0.9.13 installation can be replaced successfully and stay inactive until QGIS restarts. Confirm 0.10.0 under **Installed** and open the dock. The plugin identifier remains `groundsurf_geothermal`. The QGIS catalogue may display the historical title GroundSurf Geothermal.
+5. **Restart QGIS after upgrading.** On QGIS 3.34.4 an already active 0.10.0 installation can be replaced successfully and stay inactive until QGIS restarts. Confirm 0.10.1 under **Installed** and open the dock. The plugin identifier remains `groundsurf_geothermal`. The QGIS catalogue may display the historical title GroundSurf Geothermal.
 
 To remove the plugin, save your work, untick it under **Installed**, then choose **Uninstall Plugin** and restart QGIS. In a Windows-build test under Wine, QGIS removed all plugin files but reported a folder cleanup error. Unticking it first prevents a residual enable flag. Avoid deleting your profile or projects. To return to an earlier preview, reinstall its original ZIP and restart QGIS. Work on copies of earlier projects. Keep any referenced files alongside the investigation.
+
+## Start with a question
+
+Choose **Basic review**. For example, try “How could groundwater affect a steep slope near Bonn?” The review shows the evidence inventory, a location to confirm, what needs checking and an appropriate application. It runs locally. No files are acquired, no calculations are run and the study area stays unchanged. Confirm the location and review dates, measurements, units and limitations yourself. **Continue** opens the established QGIS workflow.
+
+**Local AI** and **Cloud AI** are optional. After a Basic review of a mixed or unclear question, choose **Ask AI** for a second opinion. Review the model, destination and question before agreeing. Only the question goes to this topic classifier. Its reply can suggest topics but cannot execute anything. For a known single topic the plugin stays with the offline review. Other optional AI features have separate sharing prompts. Qwen3 4B remains the recommended local model. Larger models were slower and gave no consistent advantage in a small development benchmark.
 
 ## Try a local investigation
 
@@ -41,6 +47,6 @@ Distributed under GPL-3.0-or-later with the original licence notices retained.
 
 ## Verification on 19 December 2026
 
-The release ZIP passed 305 regression executions and six interface checks on Ubuntu with QGIS 3.34.4, including install, upgrade, investigation recovery, manual mode and removal checks in separate profiles. Bandit and detect-secrets found no issues in the extracted plugin. Site Intelligence 1.2.0 export, Studio investigation parsing and offline Thermal J2.3 acceptance were exercised with synthetic or archived inputs. No paid provider was contacted.
+The extracted release ZIP passed 313 regression executions and nine interface checks in QGIS 3.34.4 on Ubuntu. Bandit reported no findings. Six detect-secrets matches were verified source identifiers and checksums from the shared Basic AI data. There were no unresolved alerts. The bundled capability registry and scientific knowledge use the same static resources as GroundSurf Basic AI. Registry guidance does not establish that a specialist application is installed.
 
-The 64-bit Windows QGIS 3.44.17 binaries were tested locally under Wine 11 on Ubuntu. The same ZIP passed installation, upgrade, restart, nine targeted checks and six interface checks. QGIS left empty directories on removal under Wine, including with the previous version and a non-plugin control. The disable-first procedure above was verified through restart. Native Windows 10 and 11, QGIS 4, every intermediate QGIS 3.x build, live cloud providers and the current legal status of any site have not been qualified.
+The Windows QGIS 3.44.17 binaries were exercised locally under Wine 11 on Ubuntu, including install, upgrade, restart, disable-first removal, 17 targeted tests and nine interface checks. Native Windows 10 and 11, QGIS 4, every intermediate QGIS 3.x build, live cloud providers and the legal status of any site have not been qualified.

@@ -1,0 +1,233 @@
+{
+  "protocol": "groundsurf.scientific-knowledge.v1",
+  "revision": "0.2-preview.1",
+  "domains": [
+    {
+      "id": "site",
+      "title": "Explore ground conditions at a site",
+      "patterns": [
+        "ground conditions",
+        "site conditions",
+        "land purchase",
+        "buy land",
+        "groundwater",
+        "flood risk",
+        "peat",
+        "contamination",
+        "baugrund",
+        "grundwasser",
+        "warunki gruntowe",
+        "wody gruntowe",
+        "działk"
+      ],
+      "evidence": [
+        "Exact address or reviewed coordinates",
+        "Geological and hydrogeological records",
+        "Historical land use and environmental constraints"
+      ],
+      "uncertainty": "Map coverage, scale, age and measured versus modelled conditions must be checked.",
+      "steps": [
+        {
+          "text": "Locate the site and review the published evidence.",
+          "app": "site",
+          "capability": "site-intelligence.report.review.v1"
+        }
+      ]
+    },
+    {
+      "id": "geology",
+      "title": "Build or review a geological model",
+      "patterns": [
+        "geological model",
+        "geological modelling",
+        "geologic model",
+        "borehole correlation",
+        "geological grid",
+        "variogram",
+        "geostatistic",
+        "geologisches modell",
+        "model geologiczny",
+        "modelowanie geologiczne"
+      ],
+      "evidence": [
+        "Borehole collars and logged intervals",
+        "Coordinate reference system, vertical datum and units",
+        "Reviewed geological boundaries and modelling assumptions"
+      ],
+      "uncertainty": "Alternative correlations, extrapolation and data density affect the model.",
+      "steps": [
+        {
+          "text": "Identify and review available original evidence.",
+          "app": "connector",
+          "capability": "investigation.inspect"
+        },
+        {
+          "text": "Interpret and model the subsurface; review the grid if one exists.",
+          "app": "studio",
+          "capability": "studio.grid.audit"
+        }
+      ]
+    },
+    {
+      "id": "shallow",
+      "title": "Explore ground-source heat pumps",
+      "patterns": [
+        "heat pump",
+        "closed-loop",
+        "closed loop",
+        "borefield",
+        "shallow geothermal",
+        "ground source heating",
+        "ground-source heating",
+        "erdwärmepumpe",
+        "wärmepumpe",
+        "pompa ciepła",
+        "pompę ciepła",
+        "gruntowe pompy"
+      ],
+      "evidence": [
+        "Exact site and applicable environmental constraints",
+        "Reviewed geology and thermal properties",
+        "Heat demand, COP and proposed borehole geometry"
+      ],
+      "uncertainty": "Site evidence alone cannot establish installation suitability or sizing.",
+      "steps": [
+        {
+          "text": "Review location and ground evidence.",
+          "app": "site",
+          "capability": "site-intelligence.report.review.v1"
+        },
+        {
+          "text": "Review available inputs before preliminary closed-loop screening.",
+          "app": "thermal",
+          "capability": "thermal.closed-loop.open.v1"
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Investigate deep geothermal resources",
+      "patterns": [
+        "deep geothermal",
+        "geothermal doublet",
+        "hydrothermal",
+        "reservoir simulation",
+        "reinjection",
+        "well test",
+        "tiefe geothermie",
+        "geothermische dublette",
+        "geotermia głęboka",
+        "głęboka geotermia",
+        "dublet geotermalny"
+      ],
+      "evidence": [
+        "Target formation, depth and temperature evidence",
+        "Reservoir thickness, permeability, pressure and salinity",
+        "Measured well tests and production/reinjection assumptions"
+      ],
+      "uncertainty": "Temperature alone does not establish sustainable flow or recoverable heat.",
+      "steps": [
+        {
+          "text": "Identify geological and reservoir evidence.",
+          "app": "connector",
+          "capability": "investigation.inspect"
+        },
+        {
+          "text": "Review the geological model and assumptions.",
+          "app": "studio",
+          "capability": null
+        },
+        {
+          "text": "Open preliminary deep-resource screening.",
+          "app": "thermal",
+          "capability": "thermal.deep-resource.open.v1"
+        }
+      ]
+    },
+    {
+      "id": "radar",
+      "title": "Process ground-penetrating radar data",
+      "patterns": [
+        "gpr",
+        "ground penetrating radar",
+        "ground-penetrating radar",
+        "radar profile",
+        "radar survey",
+        "dewow",
+        "georadar",
+        "bodenradar"
+      ],
+      "evidence": [
+        "Original radar data and matching acquisition header",
+        "Sample interval, geometry and units",
+        "Velocity evidence for any depth conversion"
+      ],
+      "uncertainty": "Processing changes image appearance; depth requires an independently reviewed velocity.",
+      "steps": [
+        {
+          "text": "Review native data and processing parameters in GPR.",
+          "app": "gpr",
+          "capability": "gpr.process"
+        },
+        {
+          "text": "Interpret a reviewed numerical section if appropriate.",
+          "app": "studio",
+          "capability": "studio.pick"
+        }
+      ]
+    },
+    {
+      "id": "seismic",
+      "title": "Review seismic reflection processing",
+      "patterns": [
+        "seismic",
+        "seismik",
+        "sejsmik",
+        "cmp gather",
+        "common midpoint",
+        "seg-y",
+        "segy",
+        "seismic unix"
+      ],
+      "evidence": [
+        "Original field records and trace headers",
+        "Acquisition geometry and sample interval",
+        "Reviewed processing history and velocity assumptions"
+      ],
+      "uncertainty": "Geometry, velocity and processing choices require independent review.",
+      "steps": [
+        {
+          "text": "Review the native survey and processing history in the specialist application.",
+          "app": "seismic",
+          "capability": "seismic.receipt"
+        }
+      ]
+    }
+  ],
+  "applications": {
+    "site": {
+      "name": "Site Intelligence",
+      "href": "https://site.groundsurf.net/"
+    },
+    "studio": {
+      "name": "GroundSurf Studio",
+      "href": "https://studio.groundsurf.net/"
+    },
+    "thermal": {
+      "name": "GroundSurf Thermal",
+      "href": "/thermal/"
+    },
+    "gpr": {
+      "name": "GroundSurf GPR",
+      "href": "https://gpr.groundsurf.net/"
+    },
+    "connector": {
+      "name": "GroundSurf Connector (QGIS)",
+      "href": "https://github.com/wtzet-eng/groundsurf-studio-connector/releases/latest"
+    },
+    "seismic": {
+      "name": "GroundSurf Seismic",
+      "href": "https://seismic.groundsurf.net/"
+    }
+  }
+}

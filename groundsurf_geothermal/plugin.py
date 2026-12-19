@@ -1,4 +1,4 @@
-"""GroundSurf Studio Connector 0.10.0: QGIS geological modelling workspace."""
+"""GroundSurf Studio Connector 0.10.1: QGIS geological modelling workspace."""
 import os
 from shutil import which
 from pathlib import Path

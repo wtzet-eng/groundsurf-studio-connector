@@ -115,7 +115,8 @@ class AssistantDock(QWidget):
         self.provider.addItems([name for name, _ in PROVIDER_PRESENTATION])
         for idx, (_, description) in enumerate(PROVIDER_PRESENTATION):
             self.provider.setItemData(idx, description, Qt.ItemDataRole.ToolTipRole)
-        self.connection = QPushButton("AI settings · Manual")
+        self.topic_context = None
+        self.connection = QPushButton("AI settings · Basic")
         self.connection.setCheckable(True)
         self.connection_panel = QWidget()
         connection_layout = QVBoxLayout(self.connection_panel)
@@ -129,9 +130,8 @@ class AssistantDock(QWidget):
         form.addRow("Connect your AI", self.provider)
         connection_layout.addLayout(form)
         self.connection_recommendation = QLabel(
-            "Preferred account connection: ChatGPT (verification pending). "
-            "Choose a working API, local model or standard tools below. "
-            "Recommendations will follow scientific benchmarks."
+            "Basic works offline. Local AI · Qwen3 4B recommended. "
+            "Cloud AI · use your own API key. ChatGPT sign-in · verification pending."
         )
         self.connection_recommendation.setWordWrap(True)
         connection_layout.addWidget(self.connection_recommendation)
@@ -397,26 +397,9 @@ class AssistantDock(QWidget):
             if self.provider.currentText() != "Manual" and ready
             else "Ask AI · optional setup"
         )
-        self.connection.setText(
-            "AI · "
-            + (
-                "optional setup"
-                if self.provider.currentText() == "Manual"
-                else (
-                    "local model ready"
-                    if self.provider.currentText() == "Ollama" and ready
-                    else (
-                        "setup needed"
-                        if self.provider.currentText() == "Ollama"
-                        else (
-                            ("local model ready" if ready else "setup needed")
-                            if self.provider.currentText() == "llama.cpp"
-                            else self.provider.currentText()
-                        )
-                    )
-                )
-            )
-        )
+        kind = self.provider.currentText()
+        label = "Basic" if kind == "Manual" else ("Local AI" if kind in self.ports else "Cloud AI")
+        self.connection.setText("AI settings · " + label)
         self.save_boreholes.setEnabled(not busy)
         self.send_boreholes.setEnabled(not busy)
         self.open_profile.setEnabled(not busy)
@@ -484,7 +467,7 @@ class AssistantDock(QWidget):
         self.existing_ai.setVisible(kind in ("Manual", "Ollama", "llama.cpp"))
         self.manual_return.setVisible(kind != "Manual")
         self.prompt.setVisible(True)
-        self.connection.setText("AI settings · " + ("Off (optional)" if kind == "Manual" else kind))
+        self.connection.setText("AI settings · " + ("Basic" if kind == "Manual" else kind))
         self.mode_notice.setText(
             "Prepare terrain and imagery without an account."
             if kind == "Manual"
@@ -620,11 +603,63 @@ class AssistantDock(QWidget):
 
         self.start_job("Detect existing local AI", existing_servers, found)
 
+    def topic_opinion(self, prompt):
+        """One reviewed question only. No project, memory or tool arguments go out."""
+        from . import basic_review as basic
+        case = self.connect.investigation.data
+        kind = self.provider.currentText()
+        plan = basic.review(prompt)
+        if plan["primary"] != "clarify" and plan["secondary"] == "-":
+            self.say(basic.describe(plan, case) + "\nBasic recognised the question. No AI call needed.")
+            return
+        local = kind in self.ports
+        if not (self.connect.ai_assisted.isChecked() and (local or kind in CLOUD_PROVIDERS)
+                and self.ai_ready()):
+            self.connection.setChecked(True)
+            self.say("Choose a local model or configure your own API. Basic review remains available.")
+            return
+        model, port = self.models[kind], self.ports.get(kind)
+        endpoint = "127.0.0.1:" + str(port) if local else cloud_destination(kind)
+        token = None if local else self.api_key
+        content = json.dumps({"question": prompt}, ensure_ascii=False)
+        if not self.ask("Request a topic suggestion?", "Send only this question to " +
+                        endpoint + " · " + model + "?\n" + content +
+                        ("\nLocal model only." if local else "\nCloud API charges may apply.") +
+                        "\nThis can only suggest topics. No tools will run."):
+            return
+
+        def work(cancel):
+            if cancel():
+                raise InterruptedError("Cancelled.")
+            if local:
+                return local_plan(kind, port, model, content, research="topics")
+            return cloud_plan(kind, model, token, content, research="topics")
+
+        def received(value):
+            if (self.connect.investigation.data is not case or self.prompt.text().strip() != prompt
+                    or self.topic_context != (case.id, prompt)):
+                self.say("The question or investigation changed. Discarded the suggestion.")
+                return
+            self.say(basic.describe(value, case, "Unverified suggestion · " + kind))
+
+        self.start_job("Review possible topics", work, received)
+
     def ask_ai(self):
         if self.job or self.running or self.waiting:
             return
         if inspection_steps(self.prompt.text()):
             self.plan()
+            return
+        from . import basic_review as basic
+        prompt = self.prompt.text().strip()
+        if basic.guarded(prompt):
+            self.say("Please restate one positive scientific question. No action was taken.")
+            return
+        if self.topic_context == (self.connect.investigation.data.id, prompt):
+            try:
+                self.topic_opinion(prompt)
+            except (OSError, ValueError) as exc:
+                self.say(str(exc))
             return
         from ..core.registry import propose
         from ..core.contracts import CAPABILITY

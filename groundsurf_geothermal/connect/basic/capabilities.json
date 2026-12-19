@@ -1,0 +1,846 @@
+{
+  "protocol": "groundsurf.capabilities.v1",
+  "version": "0.38.0-dev",
+  "profile": "groundsurf.conversation",
+  "source": {
+    "connectorCommit": "ae8a34edb031d818f66bb1df5928fa5c125aada2",
+    "runtime": "groundsurf_geothermal/core/registry.py",
+    "catalogue": "groundsurf-science/1",
+    "catalogueSHA256": "78b8e909be73828a5027d8a47b28b4143ff47fac532f9d57a1a4768bd2251eac",
+    "base": "2a14e9fb247631d7448ab2d8dd54c062c29c9e98"
+  },
+  "capabilities": [
+    {
+      "id": "site.screen.v1",
+      "alias": "site",
+      "application": "Site Intelligence",
+      "domain": "Site investigation",
+      "purpose": "Explore the site setting and regional evidence.",
+      "goals": [
+        "site",
+        "wet",
+        "cellar",
+        "newWell",
+        "water"
+      ],
+      "everyday": [
+        "building plot",
+        "wet garden",
+        "water in cellar",
+        "buy land",
+        "house plot",
+        "flooded basement"
+      ],
+      "terminology": [
+        "terrain",
+        "historical land use",
+        "borehole records",
+        "contamination",
+        "superficial deposits"
+      ],
+      "variants": [
+        "buidling plot",
+        "wett garden"
+      ],
+      "concepts": [
+        "topography",
+        "land use",
+        "groundwater"
+      ],
+      "investigations": [
+        "review a property",
+        "check local evidence",
+        "identify environmental hazards"
+      ],
+      "questions": [
+        "Where is the property?",
+        "What do you plan to build?"
+      ],
+      "requiredInputs": [
+        "confirmed area",
+        "country"
+      ],
+      "optionalInputs": [
+        "construction plans",
+        "past reports"
+      ],
+      "requiredEvidence": [
+        "coverage",
+        "observation dates",
+        "source scale"
+      ],
+      "methods": [
+        "terrain derivatives",
+        "map and borehole comparison",
+        "groundwater records"
+      ],
+      "assumptions": [
+        "Coverage varies by region. No absence inference."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "A desk study cannot certify site safety.",
+      "inputs": "Site extent, location precision and investigation question",
+      "outputs": "Evidence leads with coverage and dates",
+      "method": "Compare map layers, local surveys and nearby records",
+      "limits": "Nearby records may sample different strata. Maps alone cannot establish cause.",
+      "dependencies": "Regional source coverage, coordinate reference and access rights",
+      "units": "metres, degrees, native source units",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://site.groundsurf.net/",
+        "api": null,
+        "connectorRefs": [
+          "site-intelligence.report.review.v1"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": true,
+        "specialist": true,
+        "computation": false,
+        "automated": false,
+        "experimental": true,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "Geosurvey 26b26e3, manifest 1.2.0",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "connector.evidence.v1",
+      "alias": "connector",
+      "application": "Connector",
+      "domain": "Evidence exchange",
+      "purpose": "Find and organise scientific evidence.",
+      "goals": [
+        "exchange"
+      ],
+      "everyday": [
+        "share evidence",
+        "exchange scientific evidence",
+        "transfer data",
+        "share scientific data",
+        "exchange borehole data"
+      ],
+      "terminology": [
+        "QGIS",
+        "Connector",
+        "evidence manifest",
+        "scientific data exchange"
+      ],
+      "variants": [
+        "conector",
+        "QGSI"
+      ],
+      "concepts": [
+        "provenance",
+        "coordinate reference"
+      ],
+      "investigations": [
+        "find and validate records",
+        "exchange evidence with Studio"
+      ],
+      "questions": [
+        "What data do you have?",
+        "Which application should receive it?"
+      ],
+      "requiredInputs": [
+        "source",
+        "intended recipient"
+      ],
+      "optionalInputs": [
+        "bounds",
+        "format"
+      ],
+      "requiredEvidence": [
+        "licence",
+        "coordinates",
+        "provenance"
+      ],
+      "methods": [
+        "inventory",
+        "metadata inspection",
+        "reviewed transfer"
+      ],
+      "assumptions": [
+        "Metadata may be incomplete."
+      ],
+      "dependsOn": [],
+      "safety": "Review the recipient and rights before any transfer.",
+      "inputs": "Area, requested evidence types, source permissions",
+      "outputs": "Candidate evidence and transfer plan",
+      "method": "Inspect metadata, spatial coverage and provenance before exchange",
+      "limits": "Discovery does not verify a record or authorise its use.",
+      "dependencies": "QGIS, available data services and compatible formats",
+      "units": "source units",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://github.com/wtzet-eng/groundsurf-studio-connector/releases/latest",
+        "api": null,
+        "connectorRefs": [
+          "qgis.inspect",
+          "investigation.inspect",
+          "document.review"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": true,
+        "specialist": true,
+        "computation": false,
+        "automated": false,
+        "experimental": false,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "0.10.0 research catalogue",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "studio.interpret.v1",
+      "alias": "studio",
+      "application": "Studio",
+      "domain": "Geological modelling",
+      "purpose": "Interpret layers and compare geological models.",
+      "goals": [
+        "layers",
+        "validation",
+        "kriging"
+      ],
+      "everyday": [
+        "match the layers",
+        "join boreholes",
+        "build a geological model"
+      ],
+      "terminology": [
+        "stratigraphy",
+        "structural model",
+        "geological model",
+        "cross section",
+        "variogram",
+        "geostatistics"
+      ],
+      "variants": [
+        "geolgical model",
+        "borehols"
+      ],
+      "concepts": [
+        "uncertainty",
+        "faults",
+        "discontinuities"
+      ],
+      "investigations": [
+        "correlate boreholes",
+        "test geological alternatives"
+      ],
+      "questions": [
+        "Do the logs share a height reference?"
+      ],
+      "requiredInputs": [
+        "logs",
+        "coordinates",
+        "depths"
+      ],
+      "optionalInputs": [
+        "faults",
+        "sections"
+      ],
+      "requiredEvidence": [
+        "collars",
+        "intervals",
+        "recovery"
+      ],
+      "methods": [
+        "correlation",
+        "structural interpretation",
+        "alternative models"
+      ],
+      "assumptions": [
+        "Contacts are interpretations."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "Check the section frame before exporting geometry.",
+      "inputs": "Located borehole logs, collars, units and interpreted contacts",
+      "outputs": "Geological interpretations and validation questions",
+      "method": "Correlate sections and compare alternative surfaces with withheld observations",
+      "limits": "Sparse logs admit multiple interpretations. Check faults and extrapolation.",
+      "dependencies": "Comparable vertical references and reviewed correlations",
+      "units": "surveyed lengths and depths",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://studio.groundsurf.net/",
+        "api": null,
+        "connectorRefs": [
+          "studio.pick",
+          "studio.grid.audit"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": false,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "Geology and Geophysics Preview 3.4.1",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "hydro.flow.v1",
+      "alias": "hydro",
+      "application": "Hydro · experimental",
+      "domain": "Groundwater flow",
+      "purpose": "Explore groundwater flow scenarios.",
+      "goals": [
+        "flow",
+        "yield"
+      ],
+      "everyday": [
+        "lower the water table",
+        "pump a well",
+        "pumping water"
+      ],
+      "terminology": [
+        "groundwater flow",
+        "aquifer",
+        "pumping test",
+        "drawdown",
+        "water balance",
+        "MODFLOW"
+      ],
+      "variants": [
+        "ground water flow",
+        "drawdwon"
+      ],
+      "concepts": [
+        "hydraulic head",
+        "recharge",
+        "gradients"
+      ],
+      "investigations": [
+        "simulate flow through an aquifer",
+        "evaluate pumping and recovery"
+      ],
+      "questions": [
+        "Do you have pumping rates and water levels?"
+      ],
+      "requiredInputs": [
+        "aquifer geometry",
+        "hydraulic properties",
+        "boundaries",
+        "stresses"
+      ],
+      "optionalInputs": [
+        "observation series"
+      ],
+      "requiredEvidence": [
+        "head datum",
+        "time units",
+        "pumping history"
+      ],
+      "methods": [
+        "MODFLOW 6",
+        "budget review",
+        "drawdown comparison"
+      ],
+      "assumptions": [
+        "Conceptual model and boundaries control the solution."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "Hydraulic heads are not pore pressures or measured depths.",
+      "inputs": "Hydrostratigraphy, heads, stresses, hydraulic properties and boundaries",
+      "outputs": "Proposed flow and head scenarios",
+      "method": "Review a conceptual flow model and water balance before simulation",
+      "limits": "Calibration and independent checks are needed. A cellar leak has several possible sources.",
+      "dependencies": "Flow solver for numerical work, time series and monitoring data",
+      "units": "declared length and time, heads with vertical reference",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://hydro.groundsurf.net/",
+        "api": null,
+        "connectorRefs": [
+          "thermal.hydro-heat.review.v1"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": true,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "0.1.92 Ubuntu evaluation",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "thermal.assess.v1",
+      "alias": "thermal",
+      "application": "Thermal",
+      "domain": "Geothermal energy",
+      "purpose": "Assess heat exchange or geothermal production.",
+      "goals": [
+        "heat",
+        "deep"
+      ],
+      "everyday": [
+        "heat our house",
+        "ground heat",
+        "heat my home"
+      ],
+      "terminology": [
+        "heat pump",
+        "geothermal",
+        "heat exchanger",
+        "thermal response"
+      ],
+      "variants": [
+        "heatpump",
+        "geotherml"
+      ],
+      "concepts": [
+        "building heat demand",
+        "conductivity"
+      ],
+      "investigations": [
+        "heat a home",
+        "compare geothermal systems"
+      ],
+      "questions": [
+        "How much heat does the building need?"
+      ],
+      "requiredInputs": [
+        "heat demand",
+        "system concept"
+      ],
+      "optionalInputs": [
+        "available area"
+      ],
+      "requiredEvidence": [
+        "thermal properties",
+        "ground temperatures"
+      ],
+      "methods": [
+        "loop screening",
+        "thermal scenario comparison"
+      ],
+      "assumptions": [
+        "Screening depends on loads and thermal assumptions."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "No drilling advice from a heat bill alone.",
+      "inputs": "Building load, temperature, thermal properties and geometry or reservoir and flow data",
+      "outputs": "Thermal feasibility scenarios",
+      "method": "Compare closed-loop heat exchange or screen production and reinjection scenarios",
+      "limits": "Declared power differs from annual energy. Long-term performance depends on site and operating assumptions.",
+      "dependencies": "Appropriate loop or reservoir workflow and thermal or hydraulic tests",
+      "units": "kW, metres, degrees Celsius",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://groundsurf.net/thermal/",
+        "api": null,
+        "connectorRefs": [
+          "thermal.closed-loop.open.v1",
+          "thermal.deep-resource.open.v1"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": false,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "Geosurvey 26b26e3 Thermal entry",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "slope.assess.v1",
+      "alias": "slope",
+      "application": "GroundSurf Slope Stability",
+      "domain": "Slope stability",
+      "purpose": "Review potential failure mechanisms and compare assumptions for a slope.",
+      "goals": [
+        "slope"
+      ],
+      "everyday": [
+        "steep slope",
+        "steep bank",
+        "hill behind",
+        "slipping ground",
+        "unstable ground",
+        "leaning fence",
+        "hillside",
+        "bulging ground",
+        "land slip",
+        "land slide"
+      ],
+      "terminology": [
+        "slope stability",
+        "landslide",
+        "retaining wall",
+        "factor of safety",
+        "pore pressure",
+        "shear strength",
+        "Morgenstern–Price",
+        "Bishop",
+        "Janbu",
+        "Spencer"
+      ],
+      "variants": [
+        "slop stability",
+        "slope stabilty",
+        "landslip",
+        "landslid",
+        "landslied",
+        "landslidde",
+        "slop stabilty"
+      ],
+      "concepts": [
+        "terrain",
+        "erosion",
+        "groundwater",
+        "movement",
+        "storm infiltration"
+      ],
+      "investigations": [
+        "understand hillside risk",
+        "check movement warnings",
+        "prepare a layered section",
+        "compare trial surfaces"
+      ],
+      "questions": [
+        "Have you noticed movement, or is it the steepness that worries you?",
+        "Do you already know its approximate height?",
+        "Where is the slope? A town is enough."
+      ],
+      "requiredInputs": [
+        "profile",
+        "layers",
+        "strength",
+        "water scenario",
+        "trial geometry"
+      ],
+      "optionalInputs": [
+        "loads for review",
+        "discontinuities",
+        "alternative interpretations"
+      ],
+      "requiredEvidence": [
+        "survey frame",
+        "property sources",
+        "dated water records"
+      ],
+      "methods": [
+        "Infinite slope",
+        "Ordinary Method of Slices",
+        "Simplified Bishop",
+        "Simplified Janbu",
+        "Corrected Janbu",
+        "Spencer",
+        "Morgenstern–Price",
+        "assumed water sensitivity",
+        "paired geological ensembles"
+      ],
+      "assumptions": [
+        "Illustrative static cases. Convergence is trial specific.",
+        "No automated Hydro coupling or probability of failure."
+      ],
+      "dependsOn": [
+        "site",
+        "connector",
+        "studio",
+        "hydro"
+      ],
+      "safety": "If movement is active, prioritise personal safety. Never ask for a field visit.",
+      "inputs": "A section, material properties, groundwater cases and trial surfaces",
+      "outputs": "Trial factors of safety, solver status and sensitivity to alternatives",
+      "method": "Compare forces that drive and resist sliding on explicit trial surfaces",
+      "limits": "Illustrative 2D section only. Neither design certification nor a prediction of failure.",
+      "dependencies": "Reviewed geometry, local frame, strength evidence and water assumptions",
+      "units": "m, degrees, kPa, kN/m³, dimensionless trial factor",
+      "crs": "Local A–B, 0 to 40 m, vertical positive up, no CRS. Require reviewed section tie.",
+      "interfaces": {
+        "manual": "https://groundsurf.net/slope/",
+        "api": null,
+        "connectorRefs": []
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": true,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "S0.5.6 research preview",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references",
+        "S056 SHA256 39b6d54471aea5bdeccc151b9f7f9799ed4bffc76163b1867471aaab710ed6ef",
+        "https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "gpr.review.v1",
+      "alias": "gpr",
+      "application": "GPR",
+      "domain": "Ground radar",
+      "purpose": "Review ground radar profiles.",
+      "goals": [
+        "gpr"
+      ],
+      "everyday": [
+        "buried features",
+        "noisy radar line",
+        "buried pipes"
+      ],
+      "terminology": [
+        "GPR",
+        "ground radar",
+        "ground penetrating radar",
+        "radargram",
+        "hyperbola"
+      ],
+      "variants": [
+        "radargramm",
+        "ground penatrating radar"
+      ],
+      "concepts": [
+        "two-way time",
+        "velocity"
+      ],
+      "investigations": [
+        "process radar lines",
+        "compare shallow reflectors"
+      ],
+      "questions": [
+        "Can you describe the unprocessed line?"
+      ],
+      "requiredInputs": [
+        "profile",
+        "time sampling"
+      ],
+      "optionalInputs": [
+        "positioning"
+      ],
+      "requiredEvidence": [
+        "trace spacing",
+        "time origin"
+      ],
+      "methods": [
+        "trace conditioning",
+        "velocity review"
+      ],
+      "assumptions": [
+        "Conversion requires a defensible velocity."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "A reflection cannot identify a utility or clear excavation.",
+      "inputs": "Original traces, sampling interval, antenna geometry and time zero",
+      "outputs": "Processed profile and conditional depth interpretation",
+      "method": "Compare minimally processed profiles and constrain electromagnetic velocity",
+      "limits": "Velocity and geometry affect depth. Amplitude alone does not identify a material.",
+      "dependencies": "Compatible radar records and calibration targets",
+      "units": "native two-way time and profile distance",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://gpr.groundsurf.net/",
+        "api": null,
+        "connectorRefs": [
+          "gpr.process"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": false,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "Geosurvey 26b26e3 GPR entry",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "seismic.review.v1",
+      "alias": "seismic",
+      "application": "Seismic",
+      "domain": "Reflection seismology",
+      "purpose": "Investigate reflection travel times and section quality.",
+      "goals": [
+        "seismic"
+      ],
+      "everyday": [
+        "stack the traces",
+        "process reflection data"
+      ],
+      "terminology": [
+        "seismic",
+        "CMP gather",
+        "NMO",
+        "velocity analysis",
+        "SEG-Y"
+      ],
+      "variants": [
+        "siesmic",
+        "seimic"
+      ],
+      "concepts": [
+        "travel time",
+        "velocity"
+      ],
+      "investigations": [
+        "process gathers",
+        "compare velocity choices"
+      ],
+      "questions": [
+        "Do you have traces and acquisition geometry?"
+      ],
+      "requiredInputs": [
+        "traces",
+        "headers",
+        "geometry"
+      ],
+      "optionalInputs": [
+        "reference horizons"
+      ],
+      "requiredEvidence": [
+        "offsets",
+        "timing",
+        "sample interval"
+      ],
+      "methods": [
+        "gather inspection",
+        "velocity analysis",
+        "stacking"
+      ],
+      "assumptions": [
+        "Velocity is model dependent."
+      ],
+      "dependsOn": [
+        "connector"
+      ],
+      "safety": "Review velocity and datum before depth conversion.",
+      "inputs": "Field records, trace headers, geometry, sample interval and picks",
+      "outputs": "Reflection time section or interpretation plan",
+      "method": "Check gathers, velocities and processing sequence",
+      "limits": "Time is not depth. Processing artefacts can mimic structure.",
+      "dependencies": "Compatible SEG-Y or SU records and independent velocity constraints",
+      "units": "declared time, offsets and velocity",
+      "crs": "Preserve source CRS and vertical datum. No inferred transformation.",
+      "interfaces": {
+        "manual": "https://seismic.groundsurf.net/",
+        "api": null,
+        "connectorRefs": [
+          "seismic.receipt"
+        ]
+      },
+      "approvalRequired": true,
+      "execution": "review-only",
+      "availability": {
+        "recognised": true,
+        "guidance": true,
+        "evidenceDiscovery": false,
+        "specialist": true,
+        "computation": true,
+        "automated": false,
+        "experimental": false,
+        "temporarilyUnavailable": false
+      },
+      "softwareVersion": "Geosurvey 26b26e3 Seismic entry",
+      "provenance": [
+        "Geosurvey 26b26e3 public/start/tools and existing GroundSurf AI registry",
+        "Connector ae8a34edb031d818f66bb1df5928fa5c125aada2 passive interface references"
+      ],
+      "reviewed": "2026-12-14"
+    }
+  ],
+  "referrals": {
+    "pygimli": {
+      "name": "pyGIMLi",
+      "purpose": "Examine electrical resistivity inversion.",
+      "inputs": "Electrode positions, array, readings, units, errors and topography",
+      "method": "Regularised inversion and sensitivity review",
+      "outputs": "Resistivity model and data misfit",
+      "limits": "Non-unique. Resistivity alone does not identify water or lithology.",
+      "dependencies": "Independent Python installation and compatible data",
+      "external": true,
+      "url": "https://www.pygimli.org/user-guide/inversion/",
+      "licence": "https://github.com/gimli-org/pyGIMLi/blob/main/LICENSE.md"
+    },
+    "modflow": {
+      "name": "MODFLOW 6",
+      "purpose": "Investigate groundwater flow numerically.",
+      "inputs": "Grid, stresses, initial and boundary conditions, properties and observations",
+      "method": "Numerical groundwater flow modelling and budget checks",
+      "outputs": "Simulated heads and flows",
+      "limits": "Validate the conceptual model and check convergence and sensitivity.",
+      "dependencies": "Independent USGS solver and prepared inputs",
+      "external": true,
+      "url": "https://github.com/MODFLOW-ORG/modflow6",
+      "licence": "https://github.com/MODFLOW-ORG/modflow6/blob/develop/LICENSE.md"
+    }
+  }
+}
