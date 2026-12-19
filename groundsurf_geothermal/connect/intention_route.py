@@ -18,6 +18,9 @@ def route(text):
     if re.search(r"\b(?:then|after that|followed by)\b", q):
         first = re.split(r"\b(?:then|after that|followed by)\b", q, maxsplit=1)[0].strip(" ,;")
         return route(first) if first else ("clarify", set())
+    from ..core.orchestration import goal, GOAL
+    if goal(text) == GOAL:
+        return "geothermal-investigation", set()
     if re.search(r"\b(?:find|search|scan|inspect|explore|look for)\b", q) and re.search(
             r"\b(?:my|project|local|selected|this|a) (?:folder|directory)\b", q):
         return "folder", set()

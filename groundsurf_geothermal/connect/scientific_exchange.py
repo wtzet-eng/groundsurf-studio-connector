@@ -216,6 +216,9 @@ def entries(data, raw):
     obj = read_record(raw, limit=IMPORT_LIMIT)
     if not isinstance(obj, dict):
         raise ValueError("Expected a scientific JSON object.")
+    if obj.get("schema") == "groundsurf.thermal.field-return.v1":
+        from .thermal_fields import receive
+        return receive(data, raw, obj)
     if obj.get("format") == scientific_return.FORMAT:
         return _studio(data, raw)
     if obj.get("schema") == "groundsurf.thermal.open-loop.v1":

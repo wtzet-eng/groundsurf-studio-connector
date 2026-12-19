@@ -5,7 +5,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 folder = root / "groundsurf_geothermal"
-output = root / "GroundSurf-Studio-Connector-0.9.13-dev.zip"
+output = root / "GroundSurf-Studio-Connector-0.10.0.zip"
 allowed_suffixes = {".py", ".html", ".json", ".txt"}
 licences = {"LICENSE", "LICENSE-GPL-2.0-original"}
 members = []
@@ -24,5 +24,8 @@ for path in sorted(folder.rglob("*")):
     members.append((path, Path("groundsurf_geothermal") / relative))
 with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as z:
     for path, member in members:
-        z.write(path, member)
+        info = zipfile.ZipInfo(member.as_posix(), (2026, 12, 19, 0, 0, 0))
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        z.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 print(output)

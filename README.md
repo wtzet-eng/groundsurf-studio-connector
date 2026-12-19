@@ -1,47 +1,46 @@
-# GroundSurf Studio Connector 0.9.13 — Guided Scientific Intelligence
+# GroundSurf Studio Connector 0.10.0 for QGIS
 
-**Experimental QGIS plugin preview — 8 December 2026**
+Start with a place in QGIS. Ask a question, review the available evidence and carry one investigation into Studio or Thermal. Connector also supports local wells, geological contacts, preliminary modelling and visualisation.
 
-GroundSurf Connector connects geological and geographical evidence, scientific
-interpretation, modelling and companion applications. It remains free and
-open source under GPL-3.0-or-later; original licence notices are included.
+**Experimental release for QGIS 3.34–3.x.** The QGIS plugin is self-contained. You can use manual discovery without the standalone GroundSurf Connector application, a model download, an AI account or an API key.
 
-## Install
+## Install or upgrade
 
-Download the plugin ZIP attached to release v0.9.13. In QGIS 3.34 or later
-within the 3.x series, open Plugins > Manage and Install Plugins > Install
-from ZIP. Keep a backup of your QGIS project and investigation files.
-The preview uses the existing groundsurf_geothermal plugin identifier.
-Disable a separately installed older GroundSurf Connect plugin to avoid
-a Processing provider collision. To roll back, reinstall your previous ZIP.
+1. Back up your QGIS project, GeoPackages and investigations. In QGIS, use **Settings → User Profiles → New Profile** to try the plugin separately. If the older separate GroundSurf Connect plugin is installed, disable it first. Both use the same Processing identifier.
+2. Get the plugin asset **GroundSurf-Studio-Connector-0.10.0.zip** from the [release page](https://github.com/wtzet-eng/groundsurf-studio-connector/releases/tag/v0.10.0). Leave it zipped. The source archives on GitHub are for developers.
+3. Check its SHA-256 against the release checksum. On Windows PowerShell use `Get-FileHash .\\GroundSurf-Studio-Connector-0.10.0.zip -Algorithm SHA256`. On Linux use `sha256sum GroundSurf-Studio-Connector-0.10.0.zip`.
+4. In QGIS choose **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the file and review the prompt. Enable **GroundSurf Studio Connector** under **Installed**.
+5. **Restart QGIS after upgrading.** On QGIS 3.34.4 an already active 0.9.13 installation can be replaced successfully and stay inactive until QGIS restarts. Confirm 0.10.0 under **Installed** and open the dock. The plugin identifier remains `groundsurf_geothermal`. The QGIS catalogue may display the historical title GroundSurf Geothermal.
 
-## Changes
+To remove the plugin, save your work, untick it under **Installed**, then choose **Uninstall Plugin** and restart QGIS. In a Windows-build test under Wine, QGIS removed all plugin files but reported a folder cleanup error. Unticking it first prevents a residual enable flag. Avoid deleting your profile or projects. To return to an earlier preview, reinstall its original ZIP and restart QGIS. Work on copies of earlier projects. Keep any referenced files alongside the investigation.
 
-- Provider selection is visible in AI settings. ChatGPT appears first as
-  a preferred future account connection, not a scientifically ranked or
-  working subscription sign-in. Account sign-in is disabled in this build.
-- Existing OpenAI, Mistral, Gemini and xAI API routes accept user-supplied
-  session credentials; local Ollama and llama.cpp and manual operation
-  remain available. No provider is selected automatically on opening settings.
-- Explicit English inspection-only requests for project/layers bypass AI
-  and unnecessary acquisition. Approval remains required for reviewed workflows.
-- Candidate schema screening for explicit lithological-log or dated
-  groundwater observation requests reduces unsuitable AI recommendations.
-  Field names alone do not verify measurements, completeness or provenance.
-- Existing evidence, investigation and companion exchange workflows retained.
+## Try a local investigation
 
-## Verification and limitations
+Choose an area on the map. Ask to inspect the available layers or choose the data yourself. Review sources, licences, spatial coverage, coordinate systems, dates and units. Import your own well logs and contacts for modelling. A borehole location alone supplies no stratigraphy. Save the investigation before closing the project. Reopen it to review source identities and dependencies. Recheck results marked missing or outdated.
 
-296 regression test executions and four actual QGIS interface checks passed
-on Ubuntu/QGIS 3.34, after correcting test setup. Bandit and detect-secrets
-reported zero findings in the packaged source. No live cloud account or API
-qualification and no Qt6 runtime certification. The experimental release
-does not establish general multilingual intent understanding, unrestricted
-automation or geological validity. Cloud calls require explicit consent;
-API usage is subject to provider terms and may incur costs.
+### Review a ground-source heat pump question
 
-The source snapshot matches the tested ZIP byte for byte for every plugin
-member. Rebuild with Python 3: python3 tools/build_zip.py.
-ZIP metadata can vary on rebuild; the published ZIP checksum identifies the
-actual verified artifact. The release snapshot does not contain the private
-development history, local machine files, credentials, or test data.
+Enter “I would like to explore whether this site is suitable for a ground-source heat pump.” Select the exact site. The guided pilot accepts a reviewed German map point or a supported Site Intelligence evidence manifest (1.2.0) with a German point. The point must agree with the saved investigation area. For other regions, use the manual tools.
+
+The pilot displays what is known, what remains uncertain and the next available actions. In Brandenburg you can separately approve a bounded query to the official groundwater protection service. Check the returned point and evidence before accepting. Keep the saved investigation and export the location file. In Thermal use **Closed-loop → Open site or reviewed evidence** and review the file. A previously retained, current location can be exported again without a new query. Studio can read supported investigation files for geological work.
+
+A point intersection describes the returned map evidence only. A missing polygon leaves coverage uncertain. The workflow gives no drilling permission, regulatory determination, engineering design or geothermal suitability decision. Validate the original data and check current restrictions with the responsible authority. The navigation catalogue does not start a simulation.
+
+## Optional services and privacy
+
+- The guided heat-pump review runs locally. Online evidence requests can send a selected point or area to data providers. Review destinations before sharing. A selected file may include coordinates, original records and identifying details.
+- Manual operation remains available. Optional local AI uses a separately configured Ollama or llama.cpp service. Optional OpenAI, Mistral, Gemini and xAI requests require your own credentials and may cost money. A ChatGPT subscription does not enable API access through this plugin. Account sign-in is disabled in this build.
+- The plugin runs inside QGIS and uses its Python, GDAL and coordinate transformation libraries. Companion applications, optional calculation engines, local models and external visualisation tools are separate. Do not follow instructions embedded in imported material. Check every suggested action.
+- Keep original scientific files and interpretation notes. Matching checksums do not certify scientific validity. Share only information you have permission to disclose.
+
+## Source and feedback
+
+The plugin source is in `groundsurf_geothermal`. The release builder is `tools/build_zip.py`. Use a clean checkout and Python 3.12. To report a reproducible issue, include the plugin version, QGIS version, operating system and a synthetic example in the [issue tracker](https://github.com/wtzet-eng/groundsurf-studio-connector/issues). Remove private evidence, credentials and local paths.
+
+Distributed under GPL-3.0-or-later with the original licence notices retained.
+
+## Verification on 19 December 2026
+
+The release ZIP passed 305 regression executions and six interface checks on Ubuntu with QGIS 3.34.4, including install, upgrade, investigation recovery, manual mode and removal checks in separate profiles. Bandit and detect-secrets found no issues in the extracted plugin. Site Intelligence 1.2.0 export, Studio investigation parsing and offline Thermal J2.3 acceptance were exercised with synthetic or archived inputs. No paid provider was contacted.
+
+The 64-bit Windows QGIS 3.44.17 binaries were tested locally under Wine 11 on Ubuntu. The same ZIP passed installation, upgrade, restart, nine targeted checks and six interface checks. QGIS left empty directories on removal under Wine, including with the previous version and a non-plugin control. The disable-first procedure above was verified through restart. Native Windows 10 and 11, QGIS 4, every intermediate QGIS 3.x build, live cloud providers and the current legal status of any site have not been qualified.

@@ -603,6 +603,7 @@ class Connect:
             "interval-export": "Export reviewed intervals…",
             "folder": "Choose project folder…",
             "science": "Prepare scientific workflow",
+            "geothermal-investigation": "Explore site for a heat pump…",
             "acquire": "Find data",
             "review": "Review evidence",
             "settings": "Open settings",
@@ -629,6 +630,9 @@ class Connect:
         prompt = step["text"]
         kind, roles = step["kind"], set(step["roles"])
         self.tabs.setCurrentIndex(0)
+        if kind == "geothermal-investigation":
+            from .orchestration_ui import start
+            return self.investigation.run(lambda: start(self.investigation, prompt))
         if kind == "geophysical-method":
             method, ok = QInputDialog.getItem(self.dock, "Geophysical evidence", "Which measurements are available?",
                                               ["GPR field profile", "Seismic processing receipt"], 0, False)

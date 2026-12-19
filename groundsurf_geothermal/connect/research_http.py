@@ -80,7 +80,7 @@ def fetch(url, params, cancel=lambda: False, limit=2 * 1024**2):
         connection.request(
             "GET",
             path + ("?" + urlencode(params) if params else ""),
-            headers={"User-Agent": "GroundSurf-Connector/0.8.9", "Accept-Encoding": "identity"},
+            headers={"User-Agent": "GroundSurf-Connector/0.10.0", "Accept-Encoding": "identity"},
         )
         response = connection.getresponse()
         if response.status != 200:

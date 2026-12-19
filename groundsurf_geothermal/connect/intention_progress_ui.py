@@ -27,7 +27,7 @@ def choose(parent, data):
     layout.addWidget(detail)
     listing = QListWidget()
     labels = {"acquire": "Find data", "choose-data": "Choose data", "review": "Review and model",
-              "science": "Scientific workflow", "settings": "Settings", "clarify": "Clarify",
+              "science": "Scientific workflow", "geothermal-investigation": "Explore heat pump site", "settings": "Settings", "clarify": "Clarify",
               "folder": "Inspect project folder", "radar": "Review GPR",
               "seismic-processing": "Review seismic processing", "geophysical-method": "Choose measurement type",
               "paraview": "Visualise model", "table": "Review intervals", "interval-export": "Export intervals"}

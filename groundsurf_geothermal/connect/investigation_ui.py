@@ -51,6 +51,7 @@ class InvestigationPanel:
             ("Open investigation…", self.open),
             ("Choose trusted browser Studio…", self.choose_receiver),
             ("Scientific objects…", self.science_objects),
+            ("Check groundwater protection — Brandenburg point…", self.thermal_location),
             ("Receive scientific file…", self.receive_science),
             ("Inspect evidence", self.inspect),
             ("End guided modelling route", self.end_model),
@@ -97,7 +98,14 @@ class InvestigationPanel:
             self.c.assistant_dock.say(f"Investigation: {exc}")
             return False
 
+    def thermal_location(self):
+        from .thermal_location_ui import start
+        return start(self)
+
     def close(self):
+        task = getattr(self, "thermal_location_task", None)
+        if task is not None:
+            task.cancel()
         self.project.readProject.disconnect(self.schedule_restore)
         self.project.cleared.disconnect(self.on_clear)
         self.c = None

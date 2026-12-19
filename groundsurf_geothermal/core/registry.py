@@ -87,7 +87,8 @@ def catalogue(thermal=None):
         licence='Separate local Thermal engine; no engine code redistributed',
         approvalRequired=True,execution='TrustedSeasonal.prepare/execute through reviewed session',
         cancellation='Terminate active child process; no partial ranking; record incomplete status'))
-    return dict(protocol='groundsurf.capabilities.v1', capabilities=entries)
+    from .navigation_registry import extend
+    return dict(protocol='groundsurf.capabilities.v1', capabilities=extend(entries))
 
 
 PROPOSAL_TOOL = dict(name='propose_scientific_capability', parameters=dict(

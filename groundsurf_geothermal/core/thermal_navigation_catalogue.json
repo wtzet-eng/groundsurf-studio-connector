@@ -1,0 +1,247 @@
+{
+  "protocol": "groundsurf.capabilities.v1",
+  "capabilities": [
+    {
+      "id": "thermal.closed-loop.open.v1",
+      "purpose": "Explore a ground-source heat pump",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.project.v1 / v2",
+      "outputSchema": "groundsurf.thermal.project.v2",
+      "requiredEvidence": [
+        "Reviewed site and ground properties",
+        "Borehole geometry",
+        "Heat demand and COP"
+      ],
+      "units": "m, W/m·K, MJ/m³·K, kW, °C",
+      "crs": "Declared site context; no coordinate transformation",
+      "assumptions": [
+        "Homogeneous effective properties",
+        "Constant-load pulse screening"
+      ],
+      "limitations": [
+        "Screening only; not installation design or permit approval"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "isolated-ils-pulse-v1"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser; local analytical calculation",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.site-evidence.open.v1",
+      "purpose": "Review location and environmental evidence",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.site.v1 / groundsurf.thermal.location-evidence.v1",
+      "outputSchema": "groundsurf.thermal.reviewed-location.v1 (inside project v2)",
+      "requiredEvidence": [
+        "Exact site identity",
+        "Source provenance and investigation identity for location evidence"
+      ],
+      "units": "EPSG:4326 longitude, latitude in degrees",
+      "crs": "EPSG:4326; original location preserved",
+      "assumptions": [
+        "Point coverage is not parcel coverage"
+      ],
+      "limitations": [
+        "Missing evidence stays unknown",
+        "No compliance decision"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "J2.1 LocationExchange / SiteLink"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser; local file selection",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.borefield.open.v1",
+      "purpose": "Compare borefield layouts",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.fls-request.v1 / groundsurf.thermal.design.v1",
+      "outputSchema": "groundsurf.thermal.design.v1",
+      "requiredEvidence": [
+        "Reviewed geometry",
+        "Common ground assumptions",
+        "Seasonal load",
+        "Temperature and site criteria"
+      ],
+      "units": "m, kWh, °C, kW",
+      "crs": "Declared local metre frame; no coordinate transformation",
+      "assumptions": [
+        "Homogeneous effective ground",
+        "Repeated annual loads"
+      ],
+      "limitations": [
+        "Saved comparisons viewable offline",
+        "New finite-line-source calculations need local engine",
+        "Not a global optimum or safe design"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "pygfunction 2.3.1; Design / FLS validators"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser inspection; separate local engine for new simulation",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.deep-resource.open.v1",
+      "purpose": "Investigate deep geothermal resources",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.open-loop.v1 / groundsurf.reservoir-evidence.v1",
+      "outputSchema": "groundsurf.thermal.open-loop.v1",
+      "requiredEvidence": [
+        "Reviewed reservoir properties",
+        "Well geometry",
+        "Production and reinjection assumptions"
+      ],
+      "units": "m, m³/h, bar, °C, MW",
+      "crs": "Declared geological frame or local geometry",
+      "assumptions": [
+        "Analytical homogeneous balanced doublet"
+      ],
+      "limitations": [
+        "Screening; not a calibrated forecast or safety decision"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "D1.1-steady-doublet"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser; local analytical calculation",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.well-test.open.v1",
+      "purpose": "Interpret hydraulic well tests",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.well-test.v1",
+      "outputSchema": "groundsurf.thermal.hydraulic-interpretation.v1",
+      "requiredEvidence": [
+        "Rate events",
+        "Pressure observations and uncertainty",
+        "Well locations",
+        "Reviewed fluid density and fit interval"
+      ],
+      "units": "m, s, m³/h, bar, m²/s",
+      "crs": "Declared metre frame",
+      "assumptions": [
+        "Confined homogeneous Theis superposition"
+      ],
+      "limitations": [
+        "Fit conditional on model; no automatic reservoir property overwrite"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "D2 Theis superposition"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser; local fit",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.reservoir-simulation.open.v1",
+      "purpose": "Explore coupled freshwater reservoir simulation",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "groundsurf.thermal.d31.request.v1 / groundsurf.thermal.d31.result.v1",
+      "outputSchema": "groundsurf.thermal.d31.result.v1 / groundsurf.thermal.field-return.v1",
+      "requiredEvidence": [
+        "Reviewed geometry and properties",
+        "Fluid domain",
+        "Mass-rate schedule",
+        "Well and initial conditions",
+        "Matching evidence revision for linked return"
+      ],
+      "units": "m, Pa, kg/s, °C, J",
+      "crs": "LOCAL_METRES horizontal plane; no georeferenced overlay",
+      "assumptions": [
+        "Homogeneous sealed reservoir",
+        "Rigid pores",
+        "Single-liquid freshwater"
+      ],
+      "limitations": [
+        "Saline numerical coupling disabled",
+        "Local engine required for new runs",
+        "No site-calibrated prediction"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "D3.1 FiPy 4.0.3 coupled freshwater"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser inspection; separate local engine for new simulation",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    },
+    {
+      "id": "thermal.thermal-response.open.v1",
+      "purpose": "Interpret a thermal response test",
+      "application": "GroundSurf Thermal",
+      "state": "experimental",
+      "installed": null,
+      "headless": false,
+      "inputSchema": "Existing Thermal TRT CSV and reviewed test settings",
+      "outputSchema": "groundsurf.thermal.trt-result.v1",
+      "requiredEvidence": [
+        "Time, inlet and outlet temperatures, ground-side power",
+        "Reviewed active depth, initial temperature and heat capacity"
+      ],
+      "units": "h, °C, kW, W/m·K",
+      "crs": "Referenced borehole; no spatial inference",
+      "assumptions": [
+        "Approximate constant heat injection infinite line source"
+      ],
+      "limitations": [
+        "Screening fit; no automatic standards compliance or field authentication"
+      ],
+      "softwareVersion": "0.7.2-j23-preview",
+      "methodReferences": [
+        "constant-heat-injection-log-time-ils-v1"
+      ],
+      "validation": "Existing native Thermal input and result validators; opening a view validates no evidence",
+      "computationalRequirements": "Browser; local fit",
+      "licence": "Separate GroundSurf Thermal research preview; no engine redistribution implied",
+      "approvalRequired": true,
+      "execution": "Explicit user-selected host UI navigation only; no automatic calculation or import",
+      "cancellation": "Existing host controls; save transient results before changing workflows"
+    }
+  ]
+}
